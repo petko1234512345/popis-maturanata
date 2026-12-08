@@ -173,7 +173,7 @@ fetch('ucenici.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json(
   const god=[...new Set(U.map(u=>u.g))].filter(Boolean).sort((a,b)=>a.localeCompare(b));
   const opt='<option value="">— odaberite —</option>'+god.map(g=>`<option>${esc(g)}</option>`).join('');
   $('#q-god').innerHTML=opt;$('#q-rgod').innerHTML=opt.replace('— odaberite —','sve godine');
-  $('#sazetak').textContent=`${U.length.toLocaleString('hr')} učenika, ${god.length} školskih godina: od ${god[0]} do ${god[god.length-1]}`;
+  $('#sazetak').textContent=`${U.length.toLocaleString('hr')} učenika iz školskih godina od ${god[0]} do ${god[god.length-1]}`;
   crtaj(god);
   const h=decodeURIComponent(location.hash.slice(1));
   $('#q-prez').focus();
