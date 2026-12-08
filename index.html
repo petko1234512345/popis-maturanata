@@ -153,7 +153,7 @@ td.rb{color:var(--mut);text-align:right;width:3em;font-variant-numeric:tabular-n
 
 <script>
 {
-const WEB='https://www.ekonomska-skola-pula.com.hr/';
+const WEB='http://www.ekonomska-skola-pula.com.hr/';
 const PRILOZI=[["Monografija (pdf)","monografija.pdf"],["Glas Istre – 15 g. od osnutka škole","15.jpg"],["EU projekt – video","EU.mp4"],["Simulirana sjednica učenika u Hrv. saboru 2015.","simulirana_2015.mp4"],["Članci iz Glasa Istre","GI.pdf"],["Proslava 70. god. od osnutka škole","proslava (4).mp4"],["Projekt Drugi","drugi.mp4"],["Košarka – drugi na Državnom prvenstvu","kosarka.mp4"],["Odbojka – prvi na Državnom prvenstvu","odbojka.jpg"],["Godišnjak maturanata 94./95.","1994-1995.pdf"],["Godišnjak maturanata 95./96.","1995-1996.pdf"],["Godišnjak maturanata 96./97.","1996-1997.pdf"],["Godišnjak maturanata 4.a 2014./2015.","godisnjak.pdf"],["Godišnjak maturanata 4.b 2014./2015.","4bgodisnjak.pdf"],["Zavičajna nastava – video 2019.","gradine.mp4"],["List PRESS, br. 1 (1992./1993.)","list1.pdf"],["List PRESS, br. 2 (1992./1993.)","list2.pdf"],["Sjednice N.V. 1948.–1950.","ekonomska1948-1950.pdf"],["Sjednice N.V. 1950.–1951.","ekonomska1950-1951.pdf"],["Sjednice N.V. 1951.–1952.","ekonomska1951-1952.pdf"],["Sjednice N.V. 1952.–1953.","ekonomska1952-1953.pdf"],["Sjednice N.V. 1953.–1954.","ekonomska1953-1954.pdf"],["Sjednice N.V. 1954.–1955.","ekonomska1954-1955.pdf"],["Sjednice N.V. 1955.–1957.","ekonomska1955-1957.pdf"],["Sjednice N.V. 1957.–1958.","ekonomska1957-1958.pdf"],["Sjednice N.V. 1960.–1962.","ekonomska1960-62.pdf"],["Himna škole","himnaskole.mp3"],["Pjesma škole","pjesma_o_skoli.mp4"],["Mirisni kažuni Istre","mirisni_kazuni_istre.mp4"],["Mala škola ekonomije","mala_skola_ekonomije.mp4"],["Učenička zadruga","zadruga.mp4"],["Domaćini državnog natjecanja iz knjigovodstva","vijesti_drzavno.mp4"],["Predstavljanje škole","predstavljanje.mp4"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -173,7 +173,7 @@ fetch('ucenici.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json(
   const god=[...new Set(U.map(u=>u.g))].filter(Boolean).sort((a,b)=>a.localeCompare(b));
   const opt='<option value="">— odaberite —</option>'+god.map(g=>`<option>${esc(g)}</option>`).join('');
   $('#q-god').innerHTML=opt;$('#q-rgod').innerHTML=opt.replace('— odaberite —','sve godine');
-  $('#sazetak').textContent=`${U.length.toLocaleString('hr')} učenika u ${god.length} generacija, od ${god[0]} do ${god[god.length-1]}.`;
+  $('#sazetak').textContent=`${U.length.toLocaleString('hr')} učenika, ${god.length} školskih godina: od ${god[0]} do ${god[god.length-1]}`;
   crtaj(god);
   const h=decodeURIComponent(location.hash.slice(1));
   $('#q-prez').focus();
