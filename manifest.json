@@ -1,0 +1,15 @@
+{
+  "name": "Popis maturanata Ekonomske škole Pula",
+  "short_name": "Popis ESP",
+  "description": "Pretraga učenika koji su završili Ekonomsku školu Pula od 1948.",
+  "lang": "hr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1c4f9c",
+  "icons": [
+    {"src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
